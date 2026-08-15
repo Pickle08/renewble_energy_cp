@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: var(--_color-component---text-color--text-primary, #1a1a17);
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    ::selection {
+        background-color: #145246;
+        color: #ffffff;
+    }
+}
+
+/* ---------- Text helpers (mengikuti token Ecovista) ---------- */
+.label-tiny {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.label-medium {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* ---------- Hover swap label (menu/button/card title) ---------- */
+.swap {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.swap > .s-a,
+.swap > .s-b {
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.swap > .s-b {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translateY(110%);
+}
+
+.group:hover .swap > .s-a,
+a:hover .swap > .s-a,
+.swap:hover .s-a,
+button:hover .swap > .s-a {
+    transform: translateY(-110%);
+}
+
+.group:hover .swap > .s-b,
+a:hover .swap > .s-b,
+.swap:hover .s-b,
+button:hover .swap > .s-b {
+    transform: translateY(0);
+}
+
+/* ikon panah swap horizontal */
+.swap-ic {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    flex: none;
+}
+
+.swap-ic > .s-a,
+.swap-ic > .s-b {
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.swap-ic > .s-b {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translateX(-110%);
+}
+
+.group:hover .swap-ic > .s-a,
+a:hover .swap-ic > .s-a,
+.swap-ic:hover .s-a,
+button:hover .swap-ic > .s-a {
+    transform: translateX(110%);
+}
+
+.group:hover .swap-ic > .s-b,
+a:hover .swap-ic > .s-b,
+.swap-ic:hover .s-b,
+button:hover .swap-ic > .s-b {
+    transform: translateX(0);
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+    display: flex;
+    flex: none;
+    width: max-content;
+    animation: marquee linear infinite;
+}
+
+@keyframes marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* ---------- Vertical marquee (project cards) ---------- */
+.vertical-marquee-track {
+    animation: vertical-marquee 40s linear infinite;
+    will-change: transform;
+}
+
+.vertical-marquee:hover .vertical-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes vertical-marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, -50%, 0);
+    }
+}
+
+/* ---------- Section label blur pill (gallery / CTA) ---------- */
+.blur-pill {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    background-color: rgba(26, 26, 23, 0.16);
+    border-radius: 100px;
+    padding: 0.4rem 0.6rem;
+}
+
+/* ---------- Edge shading logo marquee ---------- */
+.logo-shading {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.logo-shading.left {
+    left: 0;
+    background-image: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+}
+
+.logo-shading.right {
+    right: 0;
+    background-image: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+}
